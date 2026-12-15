@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\DebtorController;
 use App\Http\Controllers\LoanController;
+use App\Http\Controllers\DailyCollectionReportController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -21,3 +22,7 @@ Route::get('/loans', [LoanController::class, 'index'])
 
 Route::get('/loans/{loan}', [LoanController::class, 'show'])
     ->name('loans.show');
+
+// Daily Collection Report
+Route::get('/reports/daily-collection', [DailyCollectionReportController::class, 'index'])
+    ->name('reports.daily-collection');
